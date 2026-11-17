@@ -830,8 +830,8 @@ class GameFragment : Fragment() {
             result.data?.data?.let { uri ->
                 requireContext().contentResolver.openInputStream(uri)?.bufferedReader()?.forEachLine { line ->
                     val parts = line.split(",")
-                    if (parts.size == 2) {
-                        GameLogic.addWordPair(parts[0].trim(), parts[1].trim())
+                    if (parts.size in 2..3) {
+                        GameLogic.addWordPair(parts[0], parts[1], parts.getOrElse(2) { "" })
                     }
                 }
                 Toast.makeText(requireContext(), "Wörter erfolgreich importiert.", Toast.LENGTH_SHORT).show()

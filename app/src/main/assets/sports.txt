@@ -1,80 +1,80 @@
-Fußball,Rugby
-Basketball,Volleyball
-Handball,Wasserball
-Tennis,Badminton
-Tischtennis,Squash
-Golf,Minigolf
-Eishockey,Feldhockey
-Baseball,Cricket
-American Football,Rugby
-Skifahren,Snowboarden
-Langlauf,Biathlon
-Schlittschuhlaufen,Rollschuhfahren
-Eiskunstlauf,Tanzen
-Curling,Bowling
-Bowling,Kegeln
-Darts,Billard
-Schwimmen,Tauchen
-Surfen,Windsurfen
-Kitesurfen,Wakeboarden
-Rudern,Kanu
-Segeln,Kajak
-Joggen,Walking
-Marathon,Triathlon
-Sprint,Hürdenlauf
-Weitsprung,Hochsprung
-Stabhochsprung,Hochsprung
-Speerwurf,Diskuswurf
-Kugelstoßen,Hammerwurf
-Radfahren,Mountainbiken
-BMX,Skateboarden
-Klettern,Bouldern
-Wandern,Bergsteigen
-Boxen,Kickboxen
-Judo,Karate
-Ringen,Sumo
-Taekwondo,Kung Fu
-Fechten,Bogenschießen
-Schießen,Bogenschießen
-Reiten,Polo
-Turnen,Akrobatik
-Yoga,Pilates
-Krafttraining,Crossfit
-Fitnessstudio,Turnhalle
-Formel 1,Rallye
-Motocross,Kartfahren
-Fallschirmspringen,Paragliding
-Bungee-Jumping,Fallschirmspringen
-Schach,Dame
-E-Sport,Videospiel
-Weltmeisterschaft,Europameisterschaft
-Olympische Spiele,Paralympics
-Champions League,Bundesliga
-Tor,Korb
-Schiedsrichter,Linienrichter
-Trainer,Kapitän
-Torwart,Verteidiger
-Stürmer,Mittelfeldspieler
-Elfmeter,Freistoß
-Rote Karte,Gelbe Karte
-Abseits,Foul
-Medaille,Pokal
-Goldmedaille,Silbermedaille
-Stadion,Arena
-Tribüne,Fankurve
-Trikot,Trainingsanzug
-Turnschuh,Fußballschuh
-Ball,Puck
-Schläger,Kelle
-Netz,Tor
-Stoppuhr,Pfeife
-Hantel,Kettlebell
-Laufband,Ergometer
-Sprungbrett,Trampolin
-Halbzeit,Verlängerung
-Weltrekord,Bestzeit
-Messi,Ronaldo
-Federer,Nadal
-Usain Bolt,Carl Lewis
-Michael Jordan,LeBron James
-Serena Williams,Steffi Graf
+Fußball,Rugby,Rasen
+Basketball,Volleyball,Halle
+Handball,Wasserball,Werfen
+Tennis,Badminton,Netz
+Tischtennis,Squash,Schnell
+Golf,Minigolf,Rasen
+Eishockey,Feldhockey,Stock
+Baseball,Cricket,Amerika
+American Football,Rugby,Helm
+Skifahren,Snowboarden,Berg
+Langlauf,Biathlon,Schnee
+Schlittschuhlaufen,Rollschuhfahren,Gleiten
+Eiskunstlauf,Tanzen,Eleganz
+Curling,Bowling,Rutschen
+Bowling,Kegeln,Kugel
+Darts,Billard,Kneipe
+Schwimmen,Tauchen,Nass
+Surfen,Windsurfen,Strand
+Kitesurfen,Wakeboarden,Wind
+Rudern,Kanu,See
+Segeln,Kajak,Wasser
+Joggen,Walking,Park
+Marathon,Triathlon,Ziel
+Sprint,Hürdenlauf,Schnell
+Weitsprung,Hochsprung,Sand
+Stabhochsprung,Hochsprung,Matte
+Speerwurf,Diskuswurf,Weite
+Kugelstoßen,Hammerwurf,Kraft
+Radfahren,Mountainbiken,Helm
+BMX,Skateboarden,Rampe
+Klettern,Bouldern,Seil
+Wandern,Bergsteigen,Rucksack
+Boxen,Kickboxen,Ring
+Judo,Karate,Gürtel
+Ringen,Sumo,Matte
+Taekwondo,Kung Fu,Asien
+Fechten,Bogenschießen,Ziel
+Schießen,Bogenschießen,Treffen
+Reiten,Polo,Sattel
+Turnen,Akrobatik,Halle
+Yoga,Pilates,Matte
+Krafttraining,Crossfit,Schweiß
+Fitnessstudio,Turnhalle,Geräte
+Formel 1,Rallye,Reifen
+Motocross,Kartfahren,Lärm
+Fallschirmspringen,Paragliding,Himmel
+Bungee-Jumping,Fallschirmspringen,Mut
+Schach,Dame,Denken
+E-Sport,Videospiel,Bildschirm
+Weltmeisterschaft,Europameisterschaft,Sommer
+Olympische Spiele,Paralympics,Ringe
+Champions League,Bundesliga,Wochenende
+Tor,Korb,Jubel
+Schiedsrichter,Linienrichter,Entscheidung
+Trainer,Kapitän,Ansage
+Torwart,Verteidiger,Hinten
+Stürmer,Mittelfeldspieler,Laufen
+Elfmeter,Freistoß,Ruhender Ball
+Rote Karte,Gelbe Karte,Farbe
+Abseits,Foul,Pfiff
+Medaille,Pokal,Glänzend
+Goldmedaille,Silbermedaille,Hals
+Stadion,Arena,Menge
+Tribüne,Fankurve,Sitzen
+Trikot,Trainingsanzug,Stoff
+Turnschuh,Fußballschuh,Füße
+Ball,Puck,Rollen
+Schläger,Kelle,Hand
+Netz,Tor,Maschen
+Stoppuhr,Pfeife,Hals
+Hantel,Kettlebell,Heben
+Laufband,Ergometer,Fitness
+Sprungbrett,Trampolin,Hoch
+Halbzeit,Verlängerung,Pause
+Weltrekord,Bestzeit,Zahl
+Messi,Ronaldo,Tore
+Federer,Nadal,Sand
+Usain Bolt,Carl Lewis,Gold
+Michael Jordan,LeBron James,Amerika
+Serena Williams,Steffi Graf,Legende

@@ -162,17 +162,17 @@ object GameLogic {
 
     fun getWordForPlayer(index: Int): String? {
         var word = session.selectedPair?.crewWord
+        var hint = session.selectedPair?.hint
 
         if (session.isRandomWordGame) {
             word = wordRepository.nextWordPair().crewWord;
         }
 
-
         return when (session.players.getOrNull(index)?.role) {
             Role.CREW -> word
-            Role.JESTER -> "Du bist Jester. Das Wort ist: \n$word"
+            Role.JESTER -> "Du bist Jester. Das Wort ist: $word"
             Role.UNDERCOVER -> session.selectedPair?.undercoverWord
-            Role.IMPOSTOR -> "Du bist der Impostor."
+            Role.IMPOSTOR -> "Du bist der Impostor. \nHint: $hint"
             else -> null
         }
     }
@@ -236,8 +236,8 @@ object GameLogic {
 
     val wordCount: Int get() = wordRepository.totalCount()
 
-    fun addWordPair(crew: String, undercover: String) {
-        wordRepository.addCustomPair(WordPair(crew.trim(), undercover.trim()))
+    fun addWordPair(crew: String, undercover: String, hint: String = "") {
+        wordRepository.addCustomPair(WordPair(crew.trim(), undercover.trim(), hint.trim()))
     }
 }
 
@@ -276,14 +276,7 @@ class WordRepository {
 
     fun init(context: Context) {
         if (wordPairsMaster.isEmpty()) {
-            wordPairsMaster += context.assets.open("word_pairs.txt")
-                .bufferedReader()
-                .lineSequence()
-                .mapNotNull { line ->
-                    val parts = line.split(',')
-                    if (parts.size == 2) WordPair(parts[0].trim(), parts[1].trim()) else null
-                }
-                .toList()
+            wordPairsMaster += readWordPairs(context, "word_pairs.txt")
         }
         reset()
     }
@@ -293,17 +286,20 @@ class WordRepository {
             init(context)
             wordPairs = (wordPairsMaster + customWordPairs).toMutableList();
         } else {
-            wordPairs = context.assets.open(category.id + ".txt")
-                .bufferedReader()
-                .lineSequence()
-                .mapNotNull { line ->
-                    val parts = line.split(',')
-                    if (parts.size == 2) WordPair(parts[0].trim(), parts[1].trim()) else null
-                }
-                .toList() as MutableList<WordPair>
-
+            wordPairs = readWordPairs(context, category.id + ".txt").toMutableList()
         }
     }
+
+    // Line format: crewWord,undercoverWord[,hint]
+    private fun readWordPairs(context: Context, fileName: String): List<WordPair> =
+        context.assets.open(fileName)
+            .bufferedReader()
+            .lineSequence()
+            .mapNotNull { line ->
+                val parts = line.split(',')
+                if (parts.size in 2..3) WordPair(parts[0].trim(), parts[1].trim(), parts.getOrElse(2) { "" }.trim()) else null
+            }
+            .toList()
 
     fun nextWordPair(): WordPair {
         if (wordPairs.isEmpty()) {

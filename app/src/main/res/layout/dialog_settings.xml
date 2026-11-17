@@ -195,6 +195,16 @@
             android:textColor="@color/pixel_text"
             android:textSize="8sp" />
 
+        <Switch
+            android:id="@+id/impostorHintSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/pixel_font"
+            android:text="Impostor Hinweis"
+            android:textColor="@color/pixel_text"
+            android:textSize="14sp" />
+
     </LinearLayout>
     </ScrollView>
 
