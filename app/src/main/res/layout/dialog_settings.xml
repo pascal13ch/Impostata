@@ -195,13 +195,14 @@
             android:textColor="@color/pixel_text"
             android:textSize="8sp" />
 
-        <Switch
-            android:id="@+id/impostorHintSwitch"
+        <CheckBox
+            android:id="@+id/impostorHintBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:buttonTint="@color/pixel_text"
             android:fontFamily="@font/pixel_font"
-            android:text="Impostor Hinweis"
+            android:text="ImpostorHint"
             android:textColor="@color/pixel_text"
             android:textSize="14sp" />
 

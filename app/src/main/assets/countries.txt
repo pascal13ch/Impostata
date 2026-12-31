@@ -1,80 +1,80 @@
-Deutschland,Österreich,Bier
-Schweiz,Liechtenstein,Berge
-Frankreich,Belgien,Waffeln
-Spanien,Portugal,Sonne
-Italien,Griechenland,Urlaub
-Niederlande,Dänemark,Fahrrad
-Schweden,Norwegen,Kalt
-Finnland,Estland,Sauna
-Island,Irland,Grün
-England,Schottland,Regen
-Polen,Tschechien,Nachbar
-Ungarn,Rumänien,Donau
-Kroatien,Slowenien,Küste
-Serbien,Bosnien,Krieg
-Bulgarien,Türkei,Strand
-Russland,Ukraine,Weizen
-Litauen,Lettland,Klein
-Luxemburg,Monaco,Reich
-Malta,Zypern,Sonne
-Albanien,Montenegro,Berge
-USA,Kanada,Groß
-Mexiko,Kuba,Hitze
-Brasilien,Argentinien,Fußball
-Chile,Peru,Berge
-Kolumbien,Venezuela,Kaffee
-Ecuador,Bolivien,Höhe
-Uruguay,Paraguay,Fleisch
-Jamaika,Bahamas,Strand
-China,Japan,Technik
-Südkorea,Nordkorea,Grenze
-Thailand,Vietnam,Reis
-Indien,Pakistan,Gewürze
-Indonesien,Malaysia,Dschungel
-Philippinen,Taiwan,Wasser
-Singapur,Hongkong,Hochhaus
-Nepal,Bhutan,Höhe
-Mongolei,Kasachstan,Pferde
-Iran,Irak,Öl
-Israel,Libanon,Geschichte
-Saudi-Arabien,Vereinigte Arabische Emirate,Reichtum
-Katar,Kuwait,Hitze
-Ägypten,Marokko,Sand
-Tunesien,Algerien,Urlaub
-Südafrika,Namibia,Safari
-Kenia,Tansania,Tiere
-Nigeria,Ghana,Kakao
-Äthiopien,Somalia,Laufen
-Madagaskar,Mauritius,Ozean
-Australien,Neuseeland,Weit
-Fidschi,Samoa,Palmen
-Grönland,Island,Weiß
-Vatikan,San Marino,Klein
-Andorra,Liechtenstein,Ski
-Sri Lanka,Malediven,Tee
-Kambodscha,Laos,Tempel
-Georgien,Armenien,Wein
-Belarus,Moldau,Osten
-Costa Rica,Panama,Kanal
-Haiti,Dominikanische Republik,Insel
-Senegal,Elfenbeinküste,Fußball
-Berlin,Wien,Kultur
-Paris,London,Tourismus
-Rom,Madrid,Geschichte
-New York,Los Angeles,Film
-Tokio,Peking,Menschenmassen
-Zürich,Genf,Banken
-Amsterdam,Brüssel,Kanäle
-Moskau,Kiew,Kuppel
-Sydney,Melbourne,Hafen
-Rio de Janeiro,Buenos Aires,Tanz
-Kairo,Istanbul,Basar
-Dubai,Doha,Luxus
-Bangkok,Singapur,Schwül
-Prag,Budapest,Brücke
-Stockholm,Kopenhagen,Design
+Deutschland,Österreich,Autobahn
+Schweiz,Liechtenstein,Neutral
+Frankreich,Belgien,Comics
+Spanien,Portugal,Siesta
+Italien,Griechenland,Antike
+Niederlande,Dänemark,Lego
+Schweden,Norwegen,Möbel
+Finnland,Estland,Nokia
+Island,Irland,Vulkan
+England,Schottland,Royals
+Polen,Tschechien,Pierogi
+Ungarn,Rumänien,Dracula
+Kroatien,Slowenien,Game of Thrones
+Serbien,Bosnien,Tennis
+Bulgarien,Türkei,Kebab
+Russland,Ukraine,Borschtsch
+Litauen,Lettland,Basketball
+Luxemburg,Monaco,Steuern
+Malta,Zypern,Linksverkehr
+Albanien,Montenegro,Adler
+USA,Kanada,Eishockey
+Mexiko,Kuba,Zigarren
+Brasilien,Argentinien,Karneval
+Chile,Peru,Machu Picchu
+Kolumbien,Venezuela,Telenovela
+Ecuador,Bolivien,Galapagos
+Uruguay,Paraguay,Mate
+Jamaika,Bahamas,Reggae
+China,Japan,Origami
+Südkorea,Nordkorea,K-Pop
+Thailand,Vietnam,Rucksack
+Indien,Pakistan,Cricket
+Indonesien,Malaysia,Vulkane
+Philippinen,Taiwan,Chips
+Singapur,Hongkong,Kaugummi
+Nepal,Bhutan,Everest
+Mongolei,Kasachstan,Dschingis Khan
+Iran,Irak,Perser
+Israel,Libanon,Zeder
+Saudi-Arabien,Vereinigte Arabische Emirate,Formel 1
+Katar,Kuwait,Weltmeisterschaft
+Ägypten,Marokko,Pyramiden
+Tunesien,Algerien,Couscous
+Südafrika,Namibia,Mandela
+Kenia,Tansania,Marathon
+Nigeria,Ghana,Nollywood
+Äthiopien,Somalia,Kaffee
+Madagaskar,Mauritius,Animationsfilm
+Australien,Neuseeland,Hobbits
+Fidschi,Samoa,Rugby
+Grönland,Island,Wikinger
+Vatikan,San Marino,Rom
+Andorra,Liechtenstein,Pyrenäen
+Sri Lanka,Malediven,Flitterwochen
+Kambodscha,Laos,Mekong
+Georgien,Armenien,Kaukasus
+Belarus,Moldau,Sowjetunion
+Costa Rica,Panama,Faultier
+Haiti,Dominikanische Republik,Kolumbus
+Senegal,Elfenbeinküste,Kakao
+Berlin,Wien,Mauer
+Paris,London,Mode
+Rom,Madrid,Fußballclub
+New York,Los Angeles,Broadway
+Tokio,Peking,Olympia
+Zürich,Genf,Uhren
+Amsterdam,Brüssel,Pommes
+Moskau,Kiew,Sowjetunion
+Sydney,Melbourne,Oper
+Rio de Janeiro,Buenos Aires,Tango
+Kairo,Istanbul,Kreuzung
+Dubai,Doha,Wolkenkratzer
+Bangkok,Singapur,Garküche
+Prag,Budapest,Junggesellenabschied
+Stockholm,Kopenhagen,Nobelpreis
 Lissabon,Barcelona,Europa
-Athen,Venedig,Alt
-Oslo,Helsinki,Winter
-Toronto,Vancouver,Ahorn
-Mumbai,Delhi,Gewusel
+Athen,Venedig,Tauben
+Oslo,Helsinki,Fjord
+Toronto,Vancouver,Hockey
+Mumbai,Delhi,Bollywood

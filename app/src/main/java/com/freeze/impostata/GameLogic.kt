@@ -23,6 +23,7 @@ object GameLogic {
     var chanceJester = 1
     var chanceRandomWords = 1
     var chanceOneCrew = 1
+    var impostorHint = false
 
     // name, probability (in %), callback method
     // The callback returns true if it fully set up the game and normal role assignment should be skipped.
@@ -44,7 +45,8 @@ object GameLogic {
             true
         },
         ChaosMode("One Crew", { chanceOneCrew }) { ctx ->
-            ctx.impostorCount = Random.nextInt(1, ctx.playerCount - 1)
+            ctx.undercoverCount = 0
+            ctx.impostorCount = ctx.playerCount - 1
             false
         },
         ChaosMode("All Jester", { chanceAllJester }) { ctx ->
@@ -55,7 +57,6 @@ object GameLogic {
             } else {
                 ctx.session.players.forEach { it.role = Role.JESTER }
             }
-            ctx.session.selectedPair = wordRepository.getRandomWordPair()
             true
         },
         ChaosMode("All random Words", { chanceRandomWords }) { ctx ->
@@ -86,8 +87,10 @@ object GameLogic {
     val gameEnded: Boolean
         get() = session.gameEnded
 
-    fun setupGame(playerNames: List<String>, undercoverCount: Int, impostorCountOriginal: Int, wordCategory: WordCategory, context: Context): Boolean {
+    fun setupGame(playerNames: List<String>, undercoverCountOriginal: Int, impostorCountOriginal: Int, wordCategory: WordCategory, context: Context): Boolean {
         session = GameSession()
+        session.hasImpostorHint = impostorHint
+        var undercoverCount = undercoverCountOriginal
         var impostorCount = impostorCountOriginal
         if (undercoverCount + impostorCount >= playerNames.size) return false
 
@@ -97,8 +100,10 @@ object GameLogic {
 
         session.selectedPair = wordRepository.getRandomWordPair(wordCategory, context)
 
-        val ctx = ChaosContext(session, playerNames.size, isGrid = false, impostorCount = impostorCount)
+        val ctx = ChaosContext(session, playerNames.size, isGrid = false, impostorCount = impostorCount, undercoverCount = undercoverCount)
         if (rollChaosMode()?.apply?.invoke(ctx) == true) return true
+        impostorCount = ctx.impostorCount
+        undercoverCount = ctx.undercoverCount
 
         session.players.forEach { it.role = Role.CREW }
         roleAssigner.assign(session.players, Role.UNDERCOVER, undercoverCount)
@@ -113,23 +118,26 @@ object GameLogic {
         return true
     }
 
-    fun prepareRolesForGrid(playerNames: List<String>, undercoverCount: Int, impostorCountOriginal: Int, wordCategory: WordCategory, context: Context) {
+    fun prepareRolesForGrid(playerNames: List<String>, undercoverCountOriginal: Int, impostorCountOriginal: Int, wordCategory: WordCategory, context: Context) {
         session = GameSession()
+        session.hasImpostorHint = impostorHint
         val playerCount = playerNames.size
+        var undercoverCount = undercoverCountOriginal
         var impostorCount = impostorCountOriginal
 
         session.players = playerNames.mapIndexed { i, name ->
             Player(name.trim().ifEmpty { "Spieler ${i + 1}" })
         }.toMutableList()
 
-        // Determine chaos mode like setupGame()
-        val ctx = ChaosContext(session, playerCount, isGrid = true, impostorCount = impostorCount)
-        if (rollChaosMode()?.apply?.invoke(ctx) == true) return
-        impostorCount = ctx.impostorCount
-
-        // Proceed as usual otherwise
         val selected = wordRepository.getRandomWordPair(wordCategory, context)
         Log.d("Word Generator", "generatedWord=${selected}")
+        session.selectedPair = selected
+
+        // Determine chaos mode like setupGame()
+        val ctx = ChaosContext(session, playerCount, isGrid = true, impostorCount = impostorCount, undercoverCount = undercoverCount)
+        if (rollChaosMode()?.apply?.invoke(ctx) == true) return
+        impostorCount = ctx.impostorCount
+        undercoverCount = ctx.undercoverCount
 
         val roles = buildList {
             repeat(impostorCount) { add(Role.IMPOSTOR) }
@@ -155,7 +163,6 @@ object GameLogic {
             role to word
         }.toMutableList()
 
-        session.selectedPair = selected
         session.startImpostors = roles.count { it == Role.IMPOSTOR }
         session.remainingImpostors = session.startImpostors
     }
@@ -163,16 +170,21 @@ object GameLogic {
     fun getWordForPlayer(index: Int): String? {
         var word = session.selectedPair?.crewWord
         var hint = session.selectedPair?.hint
+        var impostorAddon = ""
 
         if (session.isRandomWordGame) {
             word = wordRepository.nextWordPair().crewWord;
+        }
+
+        if (session.hasImpostorHint && !hint.isNullOrBlank()) {
+            impostorAddon = "Hint: $hint"
         }
 
         return when (session.players.getOrNull(index)?.role) {
             Role.CREW -> word
             Role.JESTER -> "Du bist Jester. Das Wort ist: $word"
             Role.UNDERCOVER -> session.selectedPair?.undercoverWord
-            Role.IMPOSTOR -> "Du bist der Impostor. \nHint: $hint"
+            Role.IMPOSTOR -> "Du bist der Impostor. \n$impostorAddon"
             else -> null
         }
     }
@@ -251,7 +263,8 @@ class ChaosContext(
     val session: GameSession,
     val playerCount: Int,
     val isGrid: Boolean,
-    var impostorCount: Int
+    var impostorCount: Int,
+    var undercoverCount: Int
 )
 
 class GameSession {
@@ -265,6 +278,7 @@ class GameSession {
     var isImpostorGame: Boolean = false
     var isJesterGame: Boolean = false
     var isRandomWordGame: Boolean = false
+    var hasImpostorHint: Boolean = false
     var gridAssignedPairs: MutableList<Pair<Role, String?>> = mutableListOf()
 }
 
@@ -311,12 +325,6 @@ class WordRepository {
 
     fun getRandomWordPair(category: WordCategory, context: Context): WordPair {
         loadWords(context, category)
-        wordPairs.shuffle()
-        return wordPairs.first();
-    }
-
-    fun getRandomWordPair(): WordPair {
-        wordPairs = (wordPairsMaster + customWordPairs).toMutableList();
         wordPairs.shuffle()
         return wordPairs.first();
     }

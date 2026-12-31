@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.GridLayout
 import android.widget.ImageButton
@@ -22,6 +23,7 @@ import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.Spinner
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -111,6 +113,7 @@ class GameFragment : Fragment() {
         GameLogic.chanceAllJester = prefs.getInt("change_all_jester", 1)
         GameLogic.chanceRandomWords = prefs.getInt("chance_random_words", 1)
         revealMode = RevealMode.entries[prefs.getInt("reveal_mode", 0)]
+        GameLogic.impostorHint = prefs.getBoolean("impostor_hint", false)
     }
 
     private fun setupFlipRevealUI(view: View) {
@@ -737,6 +740,7 @@ class GameFragment : Fragment() {
         val chanceAllRandomWords = dialogView.findViewById<EditText>(R.id.editChanceAllRandomWords)
         val importBtn = dialogView.findViewById<Button>(R.id.btnImportWords)
         val wordCountText = dialogView.findViewById<TextView>(R.id.wordCount)
+        var impostorHint = dialogView.findViewById<CheckBox>(R.id.impostorHintBox)
 
         val prefs = requireContext().getSharedPreferences("impostata_prefs", Context.MODE_PRIVATE)
         chanceAll.setText(prefs.getInt("chance_all_impostor", 1).toString())
@@ -745,6 +749,8 @@ class GameFragment : Fragment() {
         chanceAllJester.setText(prefs.getInt("chance_all_jester", 1).toString())
         chanceAllRandomWords.setText(prefs.getInt("chance_random_words", 1).toString())
         chanceOne.setText(prefs.getInt("chance_one_crew", 1).toString())
+        impostorHint.isChecked = prefs.getBoolean("impostor_hint", false)
+
 
         wordCountText.text = "Anzahl Wörter: " + GameLogic.wordCount.toString()
 
@@ -775,6 +781,7 @@ class GameFragment : Fragment() {
                 putInt("chance_all_jester", chanceAllJester.text.toString().toIntOrNull() ?: 0)
                 putInt("chance_random_words", chanceAllRandomWords.text.toString().toIntOrNull() ?: 0)
                 putInt("reveal_mode", mode)
+                putBoolean("impostor_hint", impostorHint.isChecked)
             }
 
 
@@ -784,6 +791,7 @@ class GameFragment : Fragment() {
             GameLogic.chanceAllJester = prefs.getInt("chance_all_jester", 1)
             GameLogic.chanceRandomWords = prefs.getInt("chance_random_words", 1)
             GameLogic.chanceOneCrew = prefs.getInt("chance_one_crew", 1)
+            GameLogic.impostorHint = prefs.getBoolean("impostor_hint", false)
 
             restartGame()
             dialog.dismiss()
